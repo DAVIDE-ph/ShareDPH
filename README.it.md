@@ -1,3 +1,5 @@
+![ShareDPH logo](https://raw.githubusercontent.com/DAVIDE-ph/ShareDPH/main/docs/logo.png)
+
 # ShareDPH
 
 [English](README.md) · **Italiano**

@@ -1,3 +1,5 @@
+![ShareDPH logo](https://raw.githubusercontent.com/DAVIDE-ph/ShareDPH/main/docs/logo.png)
+
 # ShareDPH
 
 Self-hosted file sharing with a full download log and optional signature before download.
