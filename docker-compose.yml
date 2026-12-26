@@ -1,0 +1,29 @@
+services:
+  share:
+    build: .
+    image: ${IMAGE:-datuuu2/sharedph:latest}
+    container_name: sharedph
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      APP_NAME: "${APP_NAME:-ShareDPH}"
+      APP_URL: "${APP_URL:-http://localhost:${HOST_PORT:-3000}}"
+      ADMIN_USER: "${ADMIN_USER:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      MAX_SHARE_SIZE_MB: "${MAX_SHARE_SIZE_MB:-2048}"
+      MAX_FILES: "${MAX_FILES:-100}"
+      LOG_RETENTION_DAYS: "${LOG_RETENTION_DAYS:-0}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      ALLOW_PASSWORD_LOGIN: "${ALLOW_PASSWORD_LOGIN:-false}"
+    volumes:
+      - share-data:/data
+
+  # facoltativo: docker compose --profile redis up -d
+  redis:
+    image: redis:7-alpine
+    profiles: [redis]
+    restart: unless-stopped
+
+volumes:
+  share-data:
